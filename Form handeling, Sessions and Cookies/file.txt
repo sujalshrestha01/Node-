@@ -1,0 +1,27 @@
+📝 Form Handling
+Form handling means collecting and processing user input (like name, email, password) from HTML forms.
+In Node.js (with Express), we use:
+app.use(express.urlencoded({ extended: true }));
+
+This helps us read data from forms using req.body.
+
+🍪 Cookies
+Cookies are small pieces of data stored in the browser.
+They help websites remember users — like keeping you logged in.
+Example:
+res.cookie("username", "Sujal");
+
+Next time you visit, the browser automatically sends this cookie to the server.
+
+🔐 Sessions
+Sessions store user information on the server for a short time (like while you’re logged in).
+A cookie holds just the session ID, and the real data stays safe on the server.
+Example:
+
+req.session.user = "Sujal";
+
+
+✅ In short:
+Form Handling → gets data from users
+Cookies → store small data in browser
+Sessions → store user data on server for security
