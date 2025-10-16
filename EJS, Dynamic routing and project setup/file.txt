@@ -9,3 +9,8 @@ setting up public static files
 dynamic routing
   dynamic routing
   how to get data coming from frontend at backend route
+
+note :
+When you use EJS as your view engine, you’re telling Express:
+
+“Hey Express, instead of sending plain text or JSON, I want to send actual HTML pages — but with dynamic data inside them.”
