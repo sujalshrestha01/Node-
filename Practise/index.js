@@ -12,7 +12,7 @@ app.use(express.static(path.join(__dirname,"public")))
 
 app.get('/',(req,res)=>{
     fs.readdir("./files",(err,files)=>{
-        console.log(files)
+        // console.log(files)
         res.render('index',{files:files})
     })
 })
@@ -20,8 +20,16 @@ app.post('/create',(req,res)=>{
     fs.writeFile(`./files/${req.body.title.split(' ').join('')}.txt`,req.body.details,(err)=>{
         res.redirect('/')
     })
-  console.log(req.body.details)
+//   console.log(req.body.details)
 })
+
+app.get("/files/:filename",(req,res)=>{
+    fs.readFile(`./files/${req.params.filename}`,'utf-8',(err,data)=>{
+    
+        res.render("show",{title:req.params.filename,data})
+    })
+})
+
 app.listen(3000,()=>{
     console.log("listening at 3000")
 })
