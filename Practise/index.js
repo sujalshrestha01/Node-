@@ -25,11 +25,19 @@ app.post('/create',(req,res)=>{
 
 app.get("/files/:filename",(req,res)=>{
     fs.readFile(`./files/${req.params.filename}`,'utf-8',(err,data)=>{
-    
+
         res.render("show",{title:req.params.filename,data})
     })
 })
+app.get("/edit/:filename",(req,res)=>{
+  res.render('edit',{title:req.params.filename})
+})
 
+app.post("/edit",(req,res)=>{
+    fs.rename(`./files/${req.body.old}`,`./files/${req.body.new}.txt`,(err)=>{
+        res.redirect('/')
+    })
+})
 app.listen(3000,()=>{
     console.log("listening at 3000")
 })

@@ -33,7 +33,8 @@
              <% files.forEach((val)=>{%>
                  <div class="task bg-zinc-800 p-5 mt-5">
             <h1 class="text-3xl"><%=val%></h1>
-            <a class="text-blue-500" href="/files/<%=val%>">Read more.</a>
+            <a class="text-blue-500" href="/files/<%=val%>">Read more.</a> <br>
+            <a class="text-zinc-500" href="/edit/<%=val%>">Edit</a>
           </div>
                  <% }) %> 
         <% } else {%>
