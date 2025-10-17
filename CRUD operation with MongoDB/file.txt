@@ -1,0 +1,64 @@
+Step 1: Define a Schema
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema({
+  name: String,
+  age: Number,
+  email: String
+});
+
+
+This tells Mongoose what a User document should look like.
+
+Step 2: Create a Model
+const User = mongoose.model("User", userSchema);
+
+
+Here’s what happens:
+
+"User" is the model name.
+
+Mongoose automatically creates a collection in MongoDB called users (lowercase + pluralized).
+
+So behind the scenes:
+
+Database: mongopractise
+  ↳ Collection: users
+
+Step 3: Use the Model
+await User.create({ name: "Sujal", age: 21, email: "sujal@gmail.com" });
+
+
+Now:
+
+Mongoose checks that the document follows your schema (e.g., age must be a number).
+
+If valid, it sends it to MongoDB.
+
+MongoDB stores it inside the users collection.
+
+🔄 Summary (In Plain English)
+Concept	Description
+Schema	Defines how your data should look — like a template
+Model	Gives you functions to interact with the collection
+Collection	The actual folder (in MongoDB) that stores your data
+Document	A single JSON-like record (inside a collection)
+
+
+mongoose.connect("mongodb://127.0.0.1:27017/mongopractise")
+
+       |
+       ↓
+Database: mongopractise
+       |
+       ↓
+const userSchema = new mongoose.Schema({ name: String, age: Number })
+       |
+       ↓
+const User = mongoose.model("User", userSchema)
+       |
+       ↓
+await User.create({ name: "Sujal", age: 21 })
+       |
+       ↓
+MongoDB saves it in → Collection: users → Document: { name: "Sujal", age: 21 }
