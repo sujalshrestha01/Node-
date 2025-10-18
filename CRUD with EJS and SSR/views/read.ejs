@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+    <a href="/">back to home</a>
+    <h1>All Users</h1>
+    <div class="p-10 flex flex-wrap gap-4">
+        <%users.forEach((user)=>{%>
+
+            <div class="border-[2px] border-black  flex flex-col items-center justify-center ">
+                <div class="h-[150px] w-[120px] bg-red-200 overflow-hidden">
+                    <img class="w-full h-full object-cover" src="<%=user.image%>" alt="" srcset="">
+                </div>
+                <h1><%=user.name%></h1>
+                <p><%=user.email%></p>
+                <div class="flex gap-4">
+    
+                    <a href="">Edit</a>
+                    <a href="/delete/<%=user._id%>">Delete</a>
+                </div>
+            </div>
+       <% })%>
+       
+    </div>
+</body>
+</html>
