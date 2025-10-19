@@ -19,14 +19,25 @@ app.get('/read',async (req,res)=>{
     res.render('read',{users})
 })
 app.post('/create',async (req,res)=>{
-    let {name,email,imageUrl}=req.body
+    let {name,email,image}=req.body
     let created=await userModel.create({
         name,
         email,
-        image:imageUrl
+        image
     })
     // res.send(created)
     res.redirect('/')
+})
+
+app.get('/edit/:userId',async (req,res)=>{
+   let user=await userModel.findOne({_id:req.params.userId})
+   res.render("edit",{user})
+})
+app.post('/update/:userId',async (req,res)=>{
+    let {name,email,image}=req.body
+   await userModel.findOneAndUpdate({_id:req.params.userId},{name,email,image})
+//    console.log(image)
+   res.redirect("/read")
 })
 
 app.get('/delete/:userId',async (req,res)=>{

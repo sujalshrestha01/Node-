@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="">
+        <a href="/read">Read all users</a>
+        <form  action="/update/<%=user._id%>" method="post">
+            <input type="text" placeholder="name" value="<%=user.name%>" name="name" id="">
+            <input type="text" placeholder="email" value="<%=user.email%>" name="email" id="">
+            <input type="text" placeholder="image url" value="<%=user.image%>" name="image" id="">
+            <input class="bg-blue-500 text-white rounded-md cursor-pointer " type="submit" value="update user">
+        </form>
+    </div>
+</body>
+</html>
