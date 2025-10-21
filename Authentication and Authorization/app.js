@@ -1,51 +1,59 @@
-const cookieParser = require('cookie-parser')
-const express=require('express')
-const app=express()
-const bcrypt =require('bcrypt')
-const jwt =require('jsonwebtoken')
-app.use(cookieParser())
+const express = require("express");
+const app = express();
+const userModel = require("./models/user");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 
-//set and read cookie
+const cookieParser = require("cookie-parser");
+const path = require("path");
 
-// app.get('/',(req,res)=>{
-//     res.cookie("name",'sujal')
-//     res.send('done')
-// })
+app.set("view engine", "ejs");
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
+app.use(cookieParser());
 
-// app.get("/read",(req,res)=>{
-//     console.log(req.cookies)
-//     res.send("reading")
-// })
+app.get("/", (req, res) => {
+  res.render("index");
+});
 
-//bcrypt
+app.post("/create", async (req, res) => {
+  let { username, email, password, age } = req.body;
+  bcrypt.genSalt(4, function (err, salt) {
+    bcrypt.hash(password, salt, async function (err, hash) {
+      let createdUser = await userModel.create({
+        username,
+        email,
+        password: hash,
+        age,
+      });
+      let token = jwt.sign({ email }, "keyforjwt");
+      res.cookie("token", token);
+      res.redirect("/");
+    });
+  });
+});
+app.get("/login", (req, res) => {
+  res.render("login");
+});
+app.post("/login", async (req, res) => {
+  let user = await userModel.findOne({ email: req.body.email });
+  if (!user) res.send("something is wrong. try again");
+  bcrypt.compare(req.body.password, user.password, function (err, result) {
+    console.log(result);
+    if (result) {
+      let token = jwt.sign({ email: user.email }, "keyforjwt");
+      res.cookie("token", token);
+      res.render("home", { user });
+    } else {
+      res.send("wrong info");
+    }
+  });
+});
 
-// app.get('/',(req,res)=>{
-//     bcrypt.genSalt(3, function(err, salt) {
-//     bcrypt.hash('myPassword', salt, function(err, hash) {
-//         console.log(hash)
-//         res.send("hashed")
-        
-//     });
-// });
-// })
+app.get("/logout", (req, res) => {
+  res.cookie("token", "");
+  res.redirect("/");
+});
 
-// bcrypt.compare("mypassword", '$2b$04$WpRKbcWAzelixBnGq3o72usrc16Uorjf1ckt4PcSo1VgUhkgMykh6', function(err, result) {
-//     console.log(result)
-// });
-
-//jwt
-
-app.get('/',(req,res)=>{
-     let token=jwt.sign({email:'sujal@gmail.com'},'secretKey')
-     res.cookie('token',token)
-     res.send("done")
-})
-
-app.get('/read',(req,res)=>{
-    let token=req.cookies.token
-    let data=jwt.verify(token,'secretKey')
-    console.log(data)
-    res.send('see data on you console')
-})
-
-app.listen(3000)
+app.listen(3000);
