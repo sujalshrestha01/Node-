@@ -5,6 +5,7 @@ const postModel = require("./models/post");
 const cookieParser = require("cookie-parser");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const post = require("./models/post");
 
 app.set("view engine", "ejs");
 app.use(express.json());
@@ -12,7 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 const isLoggedIn = (req, res, next) => {
-  if (req.cookies.token == "") res.send("you must be logged in");
+  if (!req.cookies.token )  res.redirect('/login');
   else {
     let data = jwt.verify(req.cookies.token, "secretKey");
     req.user = data;
@@ -43,7 +44,7 @@ app.post("/register", async (req, res) => {
         "secretKey"
       );
       res.cookie("token", token);
-      res.send("registered");
+      res.redirect("/login");
     });
   });
 });
@@ -62,7 +63,7 @@ app.post("/login", async (req, res) => {
         "secretKey"
       );
       res.cookie("token", token);
-      res.send("login successful");
+      res.redirect("/profile");
     } else res.redirect("/login");
   });
 });
@@ -71,9 +72,47 @@ app.get("/logout", (req, res) => {
   res.cookie("token", "");
   res.redirect("/login");
 });
-app.get("/profile", isLoggedIn, (req, res) => {
-    console.log(req.user)
-  res.send("hello");
+app.get("/profile", isLoggedIn, async(req, res) => {
+  let user=await userModel.findOne({email:req.user.email})
+  await user.populate('posts')
+  res.render('profile',{user})
 });
+app.post("/post", isLoggedIn, async(req, res) => {
+  let user=await userModel.findOne({email:req.user.email})
+
+  let {content}=req.body
+   let post=await postModel.create({
+    user:user._id,
+    content,
+  })
+  user.posts.push(post._id)
+  await user.save()
+  res.redirect('/profile')
+});
+
+app.get('/like/:id',isLoggedIn,async (req,res)=>{
+  let post=await postModel.findOne({_id:req.params.id}).populate('user')
+  if(post.likes.indexOf(req.user.userid)===-1){
+    post.likes.push(req.user.userid)
+  }
+  else{
+    post.likes.splice(post.likes.indexOf(req.user.userid),1)
+  }
+
+  await post.save()
+  res.redirect('/profile')
+})
+app.get('/edit/:id',isLoggedIn, async (req,res)=>{
+  let post=await postModel.findOne({_id:req.params.id})
+  // console.log(post)
+  res.render('edit',{post})
+})
+
+app.post('/edit/:id',isLoggedIn,async (req,res)=>{
+  await postModel.findOneAndUpdate({_id:req.params.id},{content:req.body.content})
+  res.redirect('/profile')
+
+})
+
 
 app.listen(3000);

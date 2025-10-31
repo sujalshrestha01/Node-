@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="p-[20px]">
+
+
+    <form action="/edit/<%=post._id%>" method="post">
+        <textarea placeholder="edit : <%=post.content%>"  class="resize-none w-[200px] mb-10 border border-black" name="content" id=""></textarea> <br>
+        <input class="rounded bg-blue-400 p-[5px]" type="submit" value="Edit">
+    </form>
+   
+</body>
+</html>
